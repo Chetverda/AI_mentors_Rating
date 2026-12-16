@@ -11,7 +11,7 @@ const LEVEL_ORDER = ['Онбординг', 'Первый уровень', 'Вт�
 let DATA = null;
 let globalTooltip = null;
 const state = {
-  quarter: 'q3',
+  quarter: 'q4',
   sortKey: 'total',
   sortDir: -1,
   search: '',
@@ -28,13 +28,13 @@ function escapeHtml(text) {
 }
 
 function getMentors() {
-  return DATA[state.quarter] || DATA.q3;
+  return DATA[state.quarter] || [];
 }
 
 function renderProgress() {
   const s = DATA.stats;
-  const eventsPct = Math.min(100, Math.round(s.totalEvents / s.targetEvents * 100));
-  const mentorsPct = Math.min(100, Math.round(s.engagedMentors / s.targetMentors * 100));
+  const eventsPct = Math.round(s.totalEvents / s.targetEvents * 100);
+  const mentorsPct = Math.round(s.engagedMentors / s.targetMentors * 100);
   document.getElementById('progressSection').innerHTML = `
     <div class="progress-card">
       <h3>Мероприятия за год</h3>
@@ -43,7 +43,7 @@ function renderProgress() {
         <span class="progress-separator">/</span>
         <span class="progress-target">${s.targetEvents}</span>
       </div>
-      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${eventsPct}%"></div></div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${Math.min(100, eventsPct)}%"></div></div>
       <p class="progress-label">Сессии + мастер-классы + инициативы · ${eventsPct}% от цели</p>
     </div>
     <div class="progress-card">
@@ -53,7 +53,7 @@ function renderProgress() {
         <span class="progress-separator">/</span>
         <span class="progress-target">${s.targetMentors}</span>
       </div>
-      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${mentorsPct}%"></div></div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${Math.min(100, mentorsPct)}%"></div></div>
       <p class="progress-label">Приняли участие хотя бы в одной активности · ${mentorsPct}% от цели</p>
     </div>
   `;
@@ -108,8 +108,9 @@ function renderTable() {
   tbody.innerHTML = mentors.map((m, i) => {
     const cls = LEVEL_CLASS[m.level] || 'level-onboard';
     const shortLevel = m.level === 'Четвертый уровень — PRO' ? 'PRO' : m.level;
+    const highlight = state.sortKey === 'total' && state.sortDir === -1 && !state.search && !state.levelFilter && !state.activeOnly && i < 3 && m.total > 0;
     return `<tr class="${m.total === 0 ? 'inactive' : ''}">
-      <td class="num">${i + 1}</td>
+      <td class="num"><span class="rank-mark ${highlight ? (i === 0 ? 'leader first' : 'leader') : ''}">${i + 1}</span></td>
       <td class="name">${escapeHtml(m.name)}</td>
       <td class="metric ${m.sessions ? '' : 'zero'}">${m.sessions || '-'}</td>
       <td class="metric ${m.masterclasses ? '' : 'zero'}">${m.masterclasses || '-'}</td>
@@ -186,6 +187,15 @@ function bindTooltips() {
     positionTooltip(tip, badge);
   });
 
+  tbody.addEventListener('click', (e) => {
+    const badge = e.target.closest('.level-badge');
+    if (!badge || !tbody.contains(badge)) return;
+    const tip = ensureTooltip();
+    tip.innerHTML = `<h4>${escapeHtml(badge.dataset.level)}</h4><ul>${getBonusRewards(badge.dataset.level)}</ul>`;
+    positionTooltip(tip, badge);
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.level-badge')) hideTooltip(); });
+  window.addEventListener('scroll', hideTooltip, true);
   tbody.addEventListener('mouseout', (e) => {
     const badge = e.target.closest('.level-badge');
     if (!badge || badge.contains(e.relatedTarget)) return;
@@ -233,6 +243,12 @@ function updateSortHeaders() {
 
 function render() {
   renderProgress();
+  const isWinter = state.quarter === 'q4';
+  const pending = isWinter && !Array.isArray(DATA.q4);
+  document.getElementById('winterBanner').hidden = !isWinter;
+  document.getElementById('winterPending').hidden = !pending;
+  document.getElementById('tableWrap').hidden = pending;
+  document.getElementById('quarterFilter').hidden = pending;
   renderTable();
   updateSortHeaders();
 }
@@ -255,6 +271,8 @@ function bindEvents() {
       render();
     });
   });
+
+  document.getElementById('backToQ3').addEventListener('click', () => document.querySelector('.q-btn[data-quarter="q3"]').click());
 
   document.getElementById('searchInput').addEventListener('input', e => {
     state.search = e.target.value;
@@ -287,16 +305,16 @@ function bindEvents() {
   });
 
   const themeToggle = document.getElementById('themeToggle');
-  const savedTheme = localStorage.getItem('ai-mentor-theme');
-  if (savedTheme === 'dark') {
+  let savedTheme; try { savedTheme = localStorage.getItem('ai-mentor-theme'); } catch (_) {}
+  if (savedTheme !== 'light') {
     document.documentElement.setAttribute('data-theme', 'dark');
     themeToggle.textContent = '☀️';
-  }
+  } else { document.documentElement.setAttribute('data-theme', ''); themeToggle.textContent = '🌙'; }
   themeToggle.addEventListener('click', () => {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
     themeToggle.textContent = isDark ? '🌙' : '☀️';
-    localStorage.setItem('ai-mentor-theme', isDark ? 'light' : 'dark');
+    try { localStorage.setItem('ai-mentor-theme', isDark ? 'light' : 'dark'); } catch (_) {}
   });
 }
 
@@ -330,3 +348,4 @@ async function init() {
 }
 
 window.startApp = init;
+
