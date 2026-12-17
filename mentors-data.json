@@ -889,10 +889,10 @@
     {
       "name": "Языкова Юлия",
       "sessions": 13,
-      "masterclasses": 1,
+      "masterclasses": 2,
       "initiatives": 1,
       "excelLevel": "Онбординг",
-      "total": 15,
+      "total": 16,
       "level": "Второй уровень"
     },
     {
@@ -929,6 +929,15 @@
       "initiatives": 0,
       "excelLevel": "Онбординг",
       "total": 8,
+      "level": "Первый уровень"
+    },
+    {
+      "name": "Лукин Евгений",
+      "sessions": 5,
+      "masterclasses": 2,
+      "initiatives": 0,
+      "excelLevel": "Первый уровень",
+      "total": 7,
       "level": "Первый уровень"
     },
     {
@@ -977,6 +986,15 @@
       "level": "Первый уровень"
     },
     {
+      "name": "Демидова Анна",
+      "sessions": 2,
+      "masterclasses": 2,
+      "initiatives": 0,
+      "excelLevel": "Онбординг",
+      "total": 4,
+      "level": "Первый уровень"
+    },
+    {
       "name": "Башмакова Александра",
       "sessions": 3,
       "masterclasses": 0,
@@ -991,15 +1009,6 @@
       "masterclasses": 1,
       "initiatives": 0,
       "excelLevel": "Первый уровень",
-      "total": 3,
-      "level": "Первый уровень"
-    },
-    {
-      "name": "Демидова Анна",
-      "sessions": 2,
-      "masterclasses": 1,
-      "initiatives": 0,
-      "excelLevel": "Онбординг",
       "total": 3,
       "level": "Первый уровень"
     },
@@ -1056,15 +1065,6 @@
       "excelLevel": "Онбординг",
       "total": 2,
       "level": "Онбординг"
-    },
-    {
-      "name": "Лукин Евгений",
-      "sessions": 0,
-      "masterclasses": 2,
-      "initiatives": 0,
-      "excelLevel": "Первый уровень",
-      "total": 2,
-      "level": "Первый уровень"
     },
     {
       "name": "Четвергова Дарья",
@@ -1411,14 +1411,14 @@
     }
   ],
   "stats": {
-    "totalEvents": 240,
+    "totalEvents": 247,
     "targetEvents": 160,
     "engagedMentors": 33,
     "targetMentors": 40,
     "q1Events": 37,
     "q2Events": 98,
     "q3Events": 205,
-    "q4Events": 240
+    "q4Events": 247
   },
   "q3": [
     {
@@ -1921,10 +1921,10 @@
     {
       "name": "Языкова Юлия",
       "sessions": 13,
-      "masterclasses": 1,
+      "masterclasses": 2,
       "initiatives": 1,
       "excelLevel": "Онбординг",
-      "total": 15,
+      "total": 16,
       "level": "Второй уровень"
     },
     {
@@ -1961,6 +1961,15 @@
       "initiatives": 0,
       "excelLevel": "Онбординг",
       "total": 8,
+      "level": "Первый уровень"
+    },
+    {
+      "name": "Лукин Евгений",
+      "sessions": 5,
+      "masterclasses": 2,
+      "initiatives": 0,
+      "excelLevel": "Первый уровень",
+      "total": 7,
       "level": "Первый уровень"
     },
     {
@@ -2009,6 +2018,15 @@
       "level": "Первый уровень"
     },
     {
+      "name": "Демидова Анна",
+      "sessions": 2,
+      "masterclasses": 2,
+      "initiatives": 0,
+      "excelLevel": "Онбординг",
+      "total": 4,
+      "level": "Первый уровень"
+    },
+    {
       "name": "Башмакова Александра",
       "sessions": 3,
       "masterclasses": 0,
@@ -2023,15 +2041,6 @@
       "masterclasses": 1,
       "initiatives": 0,
       "excelLevel": "Первый уровень",
-      "total": 3,
-      "level": "Первый уровень"
-    },
-    {
-      "name": "Демидова Анна",
-      "sessions": 2,
-      "masterclasses": 1,
-      "initiatives": 0,
-      "excelLevel": "Онбординг",
       "total": 3,
       "level": "Первый уровень"
     },
@@ -2088,15 +2097,6 @@
       "excelLevel": "Онбординг",
       "total": 2,
       "level": "Онбординг"
-    },
-    {
-      "name": "Лукин Евгений",
-      "sessions": 0,
-      "masterclasses": 2,
-      "initiatives": 0,
-      "excelLevel": "Первый уровень",
-      "total": 2,
-      "level": "Первый уровень"
     },
     {
       "name": "Четвергова Дарья",
