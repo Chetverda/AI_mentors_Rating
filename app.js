@@ -203,31 +203,6 @@ function bindTooltips() {
   });
 }
 
-function renderBonus() {
-  document.getElementById('bonusGrid').innerHTML = DATA.bonusProgram.map(b => `
-    <div class="bonus-card">
-      <div class="bonus-card-header">
-        <div class="bonus-card-num">${b.num}</div>
-        <div class="bonus-card-title">${escapeHtml(b.name)}</div>
-      </div>
-      <div class="bonus-card-body">
-        <div class="bonus-section">
-          <h4>Что надо сделать</h4>
-          <p>${escapeHtml(b.requirements)}</p>
-        </div>
-        <div class="bonus-section">
-          <h4>Сроки</h4>
-          <p>${escapeHtml(b.deadline)}</p>
-        </div>
-        <div class="bonus-section">
-          <h4>Вознаграждение</h4>
-          <p>${escapeHtml(b.rewards)}</p>
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-
 function updateSortHeaders() {
   document.querySelectorAll('thead th').forEach(th => {
     th.classList.toggle('sorted', th.dataset.sort === state.sortKey);
@@ -259,6 +234,7 @@ function bindEvents() {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       tab.classList.add('active');
+      if(tab.dataset.tab==='bonus') requestAnimationFrame(()=>document.querySelector('.tabs').scrollIntoView({block:'start',behavior:'instant'}));
       document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
     });
   });
@@ -339,7 +315,8 @@ async function init() {
   bindTooltips();
   try {
     DATA = await loadData();
-    renderBonus();
+    document.dispatchEvent(new Event('rating-ready'));
+
     render();
   } catch (err) {
     showError('Не удалось загрузить данные. Запустите build.py после обновления Excel или откройте index.html из папки проекта.');
